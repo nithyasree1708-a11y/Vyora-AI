@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Score AI | VYORA AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .badge {
+            color: #22c55e;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .description {
+            color: #94a3b8;
+        }
+
+        .panel {
+            background: #111a2e;
+            border: 1px solid #1f2b47;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .back {
+            color: #22c55e;
+            text-decoration: none;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+<div style="display:flex;gap:20px;min-height:90vh;">
+
+    <div style="width:220px;background:#1e293b;padding:20px;border-radius:12px;">
+        <h2 style="color:#38bdf8;">VYORA AI</h2>
+        <p><a href="/" style="color:white;">Dashboard</a></p>
+        <p><a href="/pages/market.html" style="color:white;">Market Intelligence</a></p>
+        <p><a href="/pages/finance.html" style="color:white;">Finance Intelligence</a></p>
+        <p><a href="/pages/credit.html" style="color:white;">Credit Intelligence</a></p>
+        <p><a href="/pages/fraud.html" style="color:white;">Fraud Detection</a></p>
+        <p><a href="/pages/forecast.html" style="color:white;">Forecasting</a></p>
+        <p><a href="/pages/assistant.html" style="color:white;">AI Assistant</a></p>
+        <p><a href="/pages/decision.html" style="color:white;">Decision Intelligence</a></p>
+    </div>
+
+    <div style="flex:1;">
+    <main class="container">
+
+        <a class="back" href="/">← Back to Dashboard</a>
+
+        <p class="badge">EXPERIMENT 02</p>
+
+        <h1>Credit Score AI</h1>
+
+        <p class="description">
+            Analyze customer credit risk using machine learning
+            and financial data.
+        </p>
+
+        <section class="panel">
+
+            <h2>Built in a later phase</h2>
+
+            <p>
+                Credit risk prediction and AI scorecard
+                features will be developed in a later phase.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>What this page will do</h2>
+
+            <ul>
+                <li>Analyze customer credit information.</li>
+                <li>Predict loan default risk.</li>
+                <li>Calculate credit risk scores.</li>
+                <li>Display model performance.</li>
+                <li>Explain AI prediction results.</li>
+            </ul>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Backend connection</h2>
+
+            <p id="status">Checking backend connection...</p>
+
+            <button onclick="checkBackend()">
+                Check Backend
+            </button>
+
+        </section>
+
+        <footer>
+            Educational project. Not investment advice.
+        </footer>
+
+    </main>
+
+    <script>
+
+        async function checkBackend() {
+
+            const status = document.getElementById("status");
+
+            status.textContent = "Checking...";
+
+            try {
+
+                const response = await fetch("/api/credit/status");
+
+                if (!response.ok) {
+                    throw new Error("Backend error");
+                }
+
+                const data = await response.json();
+
+                status.textContent = data.message;
+
+            } catch (error) {
+
+                status.textContent = "Backend not reachable";
+
+                status.style.color = "#ef4444";
+
+            }
+        }
+
+        checkBackend();
+
+    </script>
+</div>
+</div>
+</body>
+</html>

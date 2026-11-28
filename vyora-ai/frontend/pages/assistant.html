@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYORA AI - Finance Assistant</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .chat-box {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .chat-messages {
+            min-height: 350px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #0b1120;
+            border: 1px solid #263247;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .message {
+            padding: 14px 16px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            max-width: 85%;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .bot {
+            background: #1e293b;
+            color: #e5e7eb;
+        }
+
+        .user {
+            background: #075985;
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #0284c7;
+            border: none;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: #0369a1;
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .quick-questions button {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            padding: 10px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .quick-questions button:hover {
+            border-color: #38bdf8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <a href="index.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="topbar">
+        <div>
+            <small>VYORA AI / INTELLIGENCE</small>
+            <h1>AI Finance Assistant</h1>
+        </div>
+
+        <div class="status">
+            ● Demo Assistant Online
+        </div>
+    </div>
+
+    <section class="panel chat-box">
+
+        <h2>💬 Ask VYORA</h2>
+
+        <p>
+            Ask questions about budgeting, savings,
+            income, expenses and basic financial planning.
+        </p>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Hello! Welcome to VYORA AI.
+
+                I am your demo finance assistant.
+                Ask me about savings, budgeting,
+                income, expenses or financial planning.
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask a finance question..."
+            >
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+        </div>
+
+        <div class="quick-questions">
+            <button onclick="askQuestion('How can I save money?')">
+                Saving Tips
+            </button>
+
+            <button onclick="askQuestion('Explain budgeting')">
+                Budgeting
+            </button>
+
+            <button onclick="askQuestion('How can I reduce expenses?')">
+                Reduce Expenses
+            </button>
+
+            <button onclick="askQuestion('Explain financial risk')">
+                Financial Risk
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+function addMessage(text, type) {
+    const chat = document.getElementById("chatMessages");
+
+    const message = document.createElement("div");
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function getDemoReply(question) {
+    const q = question.toLowerCase();
+
+    if (q.includes("save")) {
+        return "Saving Tips:\\n\\n1. Set a monthly savings goal.\\n2. Track daily expenses.\\n3. Reduce unnecessary spending.\\n4. Build an emergency fund.\\n5. Save a fixed amount every month.";
+    }
+
+    if (q.includes("budget")) {
+        return "Budgeting helps you manage income and expenses.\\n\\nA simple example is the 50/30/20 rule:\\n50% for needs, 30% for wants and 20% for savings or debt repayment. This is a guideline, not a fixed rule.";
+    }
+
+    if (q.includes("expense") || q.includes("spend")) {
+        return "Expense Management Tips:\\n\\n1. Record your spending.\\n2. Identify unnecessary purchases.\\n3. Set spending limits.\\n4. Review your monthly bills.\\n5. Compare your expenses with income.";
+    }
+
+    if (q.includes("risk")) {
+        return "Financial Risk refers to the possibility of losing money or facing financial uncertainty.\\n\\nCommon risks include market risk, credit risk, liquidity risk and operational risk. Diversification and careful planning can help manage risks.";
+    }
+
+    if (q.includes("income")) {
+        return "Income is the money received from sources such as salary, business, investments or other earnings. Tracking income helps you plan savings and expenses.";
+    }
+
+    return "I can help with basic finance topics such as budgeting, saving, expenses, income and financial risk. Try asking a question about one of these topics.";
+}
+
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    const reply = getDemoReply(question);
+
+    addMessage(reply, "bot");
+
+    input.value = "";
+    input.focus();
+}
+
+function askQuestion(question) {
+    document.getElementById("userInput").value = question;
+    sendMessage();
+}
+
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>

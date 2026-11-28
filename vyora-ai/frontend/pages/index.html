@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYORA AI | Finance Intelligence</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>VYORA AI</h2>
+            <small>Finance Intelligence</small>
+        </div>
+
+        <nav>
+            <a class="active" href="index.html">Dashboard</a>
+            <a href="market.html">Market Intelligence</a>
+            <a href="assistant.html">AI Assistant</a>
+            <a href="forecast.html">Forecast</a>
+            <a href="fraud.html">Fraud Detection</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>VYORA AI / WORKSPACE</small>
+                <h1>Finance Dashboard</h1>
+            </div>
+            <span class="status">● System Online</span>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Assets</span>
+                <h2>₹12,50,000</h2>
+                <p>Demo value</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Monthly Income</span>
+                <h2>₹85,000</h2>
+                <p>Demo value</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Monthly Expenses</span>
+                <h2>₹52,000</h2>
+                <p>Demo value</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Risk Status</span>
+                <h2>Moderate</h2>
+                <p>Illustrative indicator</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Welcome to VYORA AI</h2>
+            <p>
+                Your Finance Intelligence platform for financial
+                monitoring, forecasting, market insights and
+                analytical decision support.
+            </p>
+        </section>
+
+        <section class="panel">
+    <h2>Financial Overview</h2>
+    <p>Monthly income vs monthly expenses</p>
+
+    <div class="chart-container">
+        <canvas id="financeChart"></canvas>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Intelligence Modules</h2>
+    <p>Access your AI-powered finance tools</p>
+
+    <div class="module-grid">
+
+        <a class="module-card" href="market.html">
+            <span>📈</span>
+            <h3>Market Intelligence</h3>
+            <p>Explore market trends and insights</p>
+        </a>
+
+        <a class="module-card" href="forecast.html">
+            <span>🔮</span>
+            <h3>Forecast</h3>
+            <p>Explore financial predictions</p>
+        </a>
+
+        <a class="module-card" href="fraud.html">
+            <span>🛡️</span>
+            <h3>Fraud Detection</h3>
+            <p>Identify suspicious transactions</p>
+        </a>
+
+ 
+
+        <a class="module-card" href="assistant.html">
+            <span>🤖</span>
+            <h3>AI Assistant</h3>
+            <p>Interact with finance assistant</p>
+        </a>
+
+    </div>
+</section>
+
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const chartElement = document.getElementById("financeChart");
+
+if (chartElement) {
+    new Chart(chartElement, {
+        type: "bar",
+        data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            datasets: [
+                {
+                    label: "Income",
+                    data: [75000, 82000, 79000, 90000, 85000, 95000],
+                    backgroundColor: "#38bdf8",
+                    borderRadius: 6
+                },
+                {
+                    label: "Expenses",
+                    data: [45000, 50000, 48000, 55000, 52000, 58000],
+                    backgroundColor: "#f59e0b",
+                    borderRadius: 6
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#e5e7eb"
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: "#94a3b8" },
+                    grid: { display: false }
+                },
+                y: {
+                    ticks: { color: "#94a3b8" },
+                    grid: { color: "#263247" }
+                }
+            }
+        }
+    });
+}
+</script>
+</body>
+</html>
